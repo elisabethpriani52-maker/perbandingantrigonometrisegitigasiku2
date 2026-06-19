@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Trigonometri - Fase F</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- KaTeX for beautiful math equations -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+        }
+        /* Custom Scrollbar for left panel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+        /* Glassmorphism styling */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex items-center justify-center p-3 lg:p-6 overflow-x-hidden">
+
+    <!-- Container Utama Mockup 16:9 (Responsive scaling) -->
+    <div class="w-full max-w-7xl aspect-[16/9] min-h-[600px] lg:h-[780px] glass-panel rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-700/50">
+        
+        <!-- Header Utama -->
+        <header class="bg-slate-900/90 border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4 z-10">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-indigo-600 rounded-xl shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-triangle-exclamation text-white text-xl rotate-90"></i>
+                </div>
+                <div>
+                    <h1 class="text-base lg:text-lg font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                        TRIGO-LEARN 3D
+                    </h1>
+                    <p class="text-[10px] lg:text-xs text-slate-400 font-medium">Perbandingan Trigonometri Segitiga Siku-Siku • Fase F</p>
+                </div>
+            </div>
+
+            <!-- Identitas Penyusun -->
+            <div class="flex items-center gap-3 bg-slate-850/50 px-4 py-1.5 rounded-xl border border-slate-800">
+                <div class="text-right">
+                    <p class="text-xs font-bold text-slate-200">Elisabeth Putri Priani, S.Pd.</p>
+                    <p class="text-[10px] text-slate-400">SMA Lokon St. Nikolaus Tomohon</p>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                    EP
+                </div>
+            </div>
+        </header>
+
+        <!-- Konten Utama (Split Screen 50/50) -->
+        <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+            
+            <!-- SEPARUH KIRI: Materi & Soal Evaluasi -->
+            <div class="w-full md:w-1/2 flex flex-col bg-slate-950/40 border-r border-slate-800/80 overflow-hidden">
+                
+                <!-- Navigasi Menu Kiri -->
+                <nav class="flex border-b border-slate-800 bg-slate-900/40 p-1.5 gap-1.5">
+                    <button onclick="switchTab('tujuan')" id="btn-tujuan" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-200 bg-indigo-600 text-white shadow-md shadow-indigo-600/10">
+                        <i class="fa-solid fa-bullseye"></i> Tujuan
+                    </button>
+                    <button onclick="switchTab('materi')" id="btn-materi" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                        <i class="fa-solid fa-book-open"></i> Materi
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="btn-evaluasi" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                        <i class="fa-solid fa-graduation-cap"></i> Evaluasi
+                    </button>
+                </nav>
+
+                <!-- Panel Konten Kiri (Scrollable) -->
+                <div class="flex-1 overflow-y-auto p-5 custom-scrollbar bg-slate-950/20">
+                    
+                    <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                    <div id="tab-tujuan" class="space-y-5">
+                        <div class="bg-gradient-to-r from-indigo-500/10 to-transparent p-4 rounded-xl border-l-4 border-indigo-500">
+                            <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider mb-1">Capaian Pembelajaran (Fase F)</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Peserta didik dapat menerapkan perbandingan trigonometri untuk menyelesaikan masalah kontekstual yang berkaitan dengan segitiga siku-siku secara aktif dan bernalar kritis.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Alur Tujuan Pembelajaran (ATP)</h4>
+                            
+                            <div class="flex gap-3 items-start bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 hover:border-slate-700 transition-colors">
+                                <span class="bg-indigo-950 text-indigo-400 w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">1</span>
+                                <div class="space-y-1">
+                                    <h5 class="text-xs font-bold text-slate-200">Mengidentifikasi Sisi Segitiga</h5>
+                                    <p class="text-[11px] text-slate-400">Menentukan sisi depan, samping, dan miring berdasarkan letak sudut acuan pada segitiga siku-siku.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3 items-start bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 hover:border-slate-700 transition-colors">
+                                <span class="bg-cyan-950 text-cyan-400 w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">2</span>
+                                <div class="space-y-1">
+                                    <h5 class="text-xs font-bold text-slate-200">Memformulasikan Rasio Trigonometri</h5>
+                                    <p class="text-[11px] text-slate-400">Menjelaskan definisi matematis perbandingan Sinus ($\sin$), Kosinus ($\cos$), dan Tangen ($\tan$).</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3 items-start bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 hover:border-slate-700 transition-colors">
+                                <span class="bg-emerald-950 text-emerald-400 w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">3</span>
+                                <div class="space-y-1">
+                                    <h5 class="text-xs font-bold text-slate-200">Memecahkan Masalah Kontekstual</h5>
+                                    <p class="text-[11px] text-slate-400">Menggunakan konsep trigonometri untuk mengukur tinggi objek nyata atau jarak tanpa alat ukur langsung.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Petunjuk Simulasi 3D -->
+                        <div class="p-4 bg-slate-900/80 rounded-xl border border-dashed border-slate-700/60 space-y-2">
+                            <span class="text-[10px] font-semibold text-cyan-400 uppercase tracking-widest flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                                Integrasi Praktikum Virtual 3D
+                            </span>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Gunakan **layar simulasi 3D/AR di sebelah kanan** untuk memanipulasi bentuk segitiga secara dinamis. Anda dapat memutar, memperbesar, serta mengamati perbandingan sudut secara langsung.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: URAIAN MATERI -->
+                    <div id="tab-materi" class="hidden space-y-6">
+                        <!-- Pengantar Segitiga Siku-Siku -->
+                        <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-800">
+                            <h4 class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">Konsep Dasar Segitiga Siku-Siku</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                Pada segitiga siku-siku dengan sudut acuan $\theta$ (bukan sudut siku-siku), terdapat tiga jenis sisi penting:
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-slate-400 list-disc list-inside pl-1">
+                                <li><strong class="text-slate-200">Sisi Depan (De)</strong>: Sisi yang berada tepat di hadapan sudut $\theta$.</li>
+                                <li><strong class="text-slate-200">Sisi Samping (Sa)</strong>: Sisi di sebelah sudut $\theta$ (selain sisi miring).</li>
+                                <li><strong class="text-slate-200">Sisi Miring (Mi)</strong>: Sisi terpanjang yang berhadapan dengan sudut siku-siku ($90^\circ$).</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tiga Rasio Utama -->
+                        <div class="grid grid-cols-1 gap-4">
+                            <!-- Sinus -->
+                            <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-800 hover:border-indigo-500/40 transition-all duration-300">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="px-2.5 py-1 bg-indigo-500/10 text-indigo-400 rounded-md text-[10px] font-bold">SINUS</span>
+                                    <span class="text-xs font-mono text-slate-400">$\sin \theta = \frac{\text{Depan}}{\text{Miring}}$</span>
+                                </div>
+                                <h4 class="text-sm font-bold text-slate-200 mb-1">Sinus ($\sin \theta$) - "de-mi"</h4>
+                                <p class="text-xs text-slate-400">Rasio panjang sisi di depan sudut dengan sisi miring segitiga.</p>
+                            </div>
+
+                            <!-- Kosinus -->
+                            <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-800 hover:border-cyan-500/40 transition-all duration-300">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="px-2.5 py-1 bg-cyan-500/10 text-cyan-400 rounded-md text-[10px] font-bold">KOSINUS</span>
+                                    <span class="text-xs font-mono text-slate-400">$\cos \theta = \frac{\text{Samping}}{\text{Miring}}$</span>
+                                </div>
+                                <h4 class="text-sm font-bold text-slate-200 mb-1">Kosinus ($\cos \theta$) - "sa-mi"</h4>
+                                <p class="text-xs text-slate-400">Rasio panjang sisi di samping sudut dengan sisi miring segitiga.</p>
+                            </div>
+
+                            <!-- Tangen -->
+                            <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-800 hover:border-emerald-500/40 transition-all duration-300">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 rounded-md text-[10px] font-bold">TANGEN</span>
+                                    <span class="text-xs font-mono text-slate-400">$\tan \theta = \frac{\text{Depan}}{\text{Samping}}$</span>
+                                </div>
+                                <h4 class="text-sm font-bold text-slate-200 mb-1">Tangen ($\tan \theta$) - "de-sa"</h4>
+                                <p class="text-xs text-slate-400">Rasio panjang sisi di depan sudut dengan sisi di samping sudut.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mini Interactive Calculator Widget -->
+                        <div class="p-4 bg-indigo-950/40 border border-indigo-900/50 rounded-xl">
+                            <h4 class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-2">Simulasi Hitung Cepat Rasio</h4>
+                            <div class="grid grid-cols-3 gap-2.5 mb-3">
+                                <div>
+                                    <label class="text-[10px] text-slate-400 block mb-1">Depan (De)</label>
+                                    <input type="number" id="calc-de" value="3" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-slate-400 block mb-1">Samping (Sa)</label>
+                                    <input type="number" id="calc-sa" value="4" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-slate-400 block mb-1">Miring (Mi)</label>
+                                    <div id="calc-mi-display" class="w-full bg-slate-800 border border-transparent rounded px-2 py-1 text-xs font-semibold text-slate-300">5</div>
+                                </div>
+                            </div>
+                            <button onclick="calculateRatios()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white rounded py-1.5 text-xs font-semibold transition-colors">
+                                Hitung Rasio
+                            </button>
+                            <div class="grid grid-cols-3 gap-2 mt-3 text-center text-[11px] bg-slate-900/60 p-2 rounded border border-slate-800">
+                                <div>
+                                    <span class="text-slate-400 block">$\sin \theta$</span>
+                                    <span id="res-sin" class="font-bold text-cyan-400">0.60</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block">$\cos \theta$</span>
+                                    <span id="res-cos" class="font-bold text-emerald-400">0.80</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block">$\tan \theta$</span>
+                                    <span id="res-tan" class="font-bold text-indigo-400">0.75</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: EVALUASI (10 MULTIPLE CHOICE QUESTIONS) -->
+                    <div id="tab-evaluasi" class="hidden space-y-4">
+                        
+                        <!-- Quiz Start/Status Bar -->
+                        <div class="flex justify-between items-center bg-slate-900/80 p-3 rounded-xl border border-slate-800 mb-2">
+                            <span class="text-xs text-slate-400">Progres Evaluasi</span>
+                            <div class="flex items-center gap-2">
+                                <div class="w-24 bg-slate-800 h-2 rounded-full overflow-hidden">
+                                    <div id="quiz-progress-bar" class="bg-emerald-500 h-full w-[10%] transition-all duration-300"></div>
+                                </div>
+                                <span id="quiz-progress-text" class="text-xs font-bold text-slate-200">Soal 1 dari 10</span>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Card Container -->
+                        <div id="quiz-card" class="bg-slate-900/60 border border-slate-800 p-5 rounded-2xl space-y-4">
+                            <!-- Question Text -->
+                            <div>
+                                <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest block mb-1">Pertanyaan</span>
+                                <p id="question-text" class="text-xs lg:text-sm text-slate-200 leading-relaxed font-medium">
+                                    Loading pertanyaan...
+                                </p>
+                            </div>
+
+                            <!-- Options (5 Items) -->
+                            <div class="space-y-2.5" id="options-container">
+                                <!-- Generated Dynamically -->
+                            </div>
+
+                            <!-- Navigation Buttons inside Quiz -->
+                            <div class="flex justify-between items-center pt-2">
+                                <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                                    Sebelumnya
+                                </button>
+                                <button id="btn-next" onclick="nextQuestion()" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition-colors">
+                                    Berikutnya
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Result (Hidden by default) -->
+                        <div id="quiz-result" class="hidden bg-slate-900/80 border border-slate-800 p-6 rounded-2xl text-center space-y-4">
+                            <div class="w-16 h-16 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-3xl mx-auto border border-emerald-500/20">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-extrabold text-slate-100">Evaluasi Selesai!</h4>
+                                <p class="text-xs text-slate-400 mt-1">Berikut adalah rekap hasil pengerjaan Anda:</p>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto py-3">
+                                <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-[10px] text-slate-400 block">Skor Akhir</span>
+                                    <span id="score-text" class="text-2xl font-bold text-emerald-400">0</span>
+                                </div>
+                                <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-[10px] text-slate-400 block">Benar / Salah</span>
+                                    <span id="correct-wrong-text" class="text-sm font-bold text-slate-200 mt-1 block">0 / 10</span>
+                                </div>
+                            </div>
+
+                            <button onclick="restartQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-2.5 rounded-xl transition-colors">
+                                <i class="fa-solid fa-rotate-left mr-2"></i> Ulangi Evaluasi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEPARUH KANAN: Fitur Simulasi Segitiga Siku-Siku 3D / AR -->
+            <div class="w-full md:w-1/2 bg-slate-950 flex flex-col relative h-[300px] md:h-auto">
+                <!-- Bar status di atas panel simulasi -->
+                <div class="bg-slate-900/90 border-b border-slate-800 px-4 py-2 flex items-center justify-between text-xs font-semibold z-10">
+                    <span class="flex items-center gap-2 text-slate-300">
+                        <i class="fa-solid fa-cube text-cyan-400 animate-spin-slow"></i>
+                        Ruang Simulasi Segitiga Siku-Siku 3D & AR
+                    </span>
+                    <span class="text-[10px] bg-cyan-500/10 text-cyan-400 px-2 py-0.5 rounded border border-cyan-500/20">
+                        Assemblr Edu Embedded
+                    </span>
+                </div>
+
+                <!-- Kontainer Iframe Assemblr World -->
+                <div class="flex-1 w-full h-full relative bg-slate-950">
+                    <iframe src="https://viewer.assemblrworld.com/Embed/-E5WJu4jGegUEPnWbV4v" 
+                            allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                            allowFullScreen 
+                            class="absolute top-0 left-0 w-full h-full border-none">
+                    </iframe>
+                    
+                    <!-- Tips Overlay (di pojok kiri bawah simulasi) -->
+                    <div class="absolute bottom-3 left-3 right-3 bg-slate-900/95 border border-slate-800/80 p-2.5 rounded-xl flex items-start gap-2.5 shadow-xl pointer-events-none max-w-sm">
+                        <i class="fa-solid fa-circle-info text-cyan-400 text-xs mt-0.5"></i>
+                        <p class="text-[10px] text-slate-300 leading-relaxed">
+                            <strong class="text-white">Tips Eksplorasi:</strong> Klik kiri & seret untuk memutar segitiga 3D. Gunakan scroll mouse untuk memperbesar atau memperkecil sudut pandang.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer / Status Bar Global -->
+        <footer class="bg-slate-950/80 border-t border-slate-800 px-6 py-2.5 flex justify-between items-center text-[10px] text-slate-500 z-10">
+            <span>Mockup Media Pembelajaran Interaktif Trigonometri v1.2</span>
+            <span>Didukung oleh Assemblr Edu 3D/AR Technology</span>
+        </footer>
+
+    </div>
+
+    <!-- Script Kontrol Interaktif & Evaluasi -->
+    <script>
+        // Data Pertanyaan Evaluasi (10 Soal Pilihan Ganda, 5 Opsi, Kunci Jawaban Indeks 0-4)
+        const quizData = [
+            {
+                q: "Diketahui segitiga siku-siku ABC dengan siku-siku di B. Jika panjang sisi AB = 8 cm dan BC = 6 cm, berapakah nilai dari \\(\\sin A\\)?",
+                options: [
+                    "\\(\\frac{3}{5}\\)",
+                    "\\(\\frac{4}{5}\\)",
+                    "\\(\\frac{3}{4}\\)",
+                    "\\(\\frac{4}{3}\\)",
+                    "\\(\\frac{5}{3}\\)"
+                ],
+                correct: 0, // A
+                expl: "Sisi depan sudut A adalah BC = 6, sisi samping AB = 8. Sisi miring AC = \\(\\sqrt{6^2 + 8^2} = 10\\). Maka \\(\\sin A = \\frac{\\text{depan}}{\\text{miring}} = \\frac{6}{10} = \\frac{3}{5}\\)."
+            },
+            {
+                q: "Jika diketahui \\(\\cos \\theta = \\frac{5}{13}\\) dan \\(\\theta\\) merupakan sudut lancip, berapakah nilai \\(\\tan \\theta\\)?",
+                options: [
+                    "\\(\\frac{12}{5}\\)",
+                    "\\(\\frac{5}{12}\\)",
+                    "\\(\\frac{12}{13}\\)",
+                    "\\(\\frac{13}{5}\\)",
+                    "\\(\\frac{13}{12}\\)"
+                ],
+                correct: 0, // A
+                expl: "Sisi samping = 5, sisi miring = 13. Berdasarkan teorema Pythagoras, sisi depan = \\(\\sqrt{13^2 - 5^2} = 12\\). Maka \\(\\tan \\theta = \\frac{\\text{depan}}{\\text{samping}} = \\frac{12}{5}\\)."
+            },
+            {
+                q: "Pada sebuah segitiga siku-siku, nilai \\(\\tan \\alpha = 1\\). Manakah pernyataan berikut yang bernilai benar?",
+                options: [
+                    "Sisi depan lebih panjang dari sisi samping",
+                    "Sudut \\(\\alpha\\) bernilai \\(45^\\circ\\)",
+                    "Nilai \\(\\sin \\alpha = 1\\)",
+                    "Sisi miring sama dengan sisi samping",
+                    "Nilai \\(\\cos \\alpha = \\frac{1}{2}\\)"
+                ],
+                correct: 1, // B
+                expl: "Jika \\(\\tan \\alpha = 1\\), maka sisi depan = sisi samping. Hal ini berarti segitiga tersebut siku-siku sama kaki, sehingga sudut \\(\\alpha = 45^\\circ\\)."
+            },
+            {
+                q: "Sebuah tangga sepanjang 10 meter disandarkan pada dinding rumah. Jika tangga membentuk sudut \\(60^\\circ\\) terhadap tanah, tinggi dinding yang dicapai tangga adalah...",
+                options: [
+                    "\\(5\\) meter",
+                    "\\(5\\sqrt{2}\\) meter",
+                    "\\(5\\sqrt{3}\\) meter",
+                    "\\(10\\sqrt{3}\\) meter",
+                    "\\(8\\) meter"
+                ],
+                correct: 2, // C
+                expl: "Gunakan perbandingan sinus: \\(\\sin 60^\\circ = \\frac{\\text{tinggi dinding}}{\\text{panjang tangga}}\\). Maka \\(\\frac{1}{2}\\sqrt{3} = \\frac{t}{10} \\Rightarrow t = 5\\sqrt{3}\\) meter."
+            },
+            {
+                q: "Jika nilai \\(\\sin P = p\\) pada sudut lancip P, tentukan nilai \\(\\cos P\\) dinyatakan dalam \\(p\\)!",
+                options: [
+                    "\\(1 - p^2\\)",
+                    "\\(\\sqrt{1 - p^2}\\)",
+                    "\\(\\sqrt{p^2 - 1}\\)",
+                    "\\(\\frac{1}{p}\\)",
+                    "\\(\\sqrt{1 + p^2}\\)"
+                ],
+                correct: 1, // B
+                expl: "Menggunakan identitas trigonometri atau segitiga bantu: jika depan = \\(p\\) dan miring = 1, maka samping = \\(\\sqrt{1 - p^2}\\). Maka \\(\\cos P = \\sqrt{1 - p^2}\\)."
+            },
+            {
+                q: "Pada segitiga siku-siku KLM dengan siku-siku di L, jika panjang KL = 12 cm dan KM = 13 cm, maka nilai \\(\\cos M\\) adalah...",
+                options: [
+                    "\\(\\frac{5}{13}\\)",
+                    "\\(\\frac{12}{13}\\)",
+                    "\\(\\frac{5}{12}\\)",
+                    "\\(\\frac{12}{5}\\)",
+                    "\\(\\frac{13}{5}\\)"
+                ],
+                correct: 0, // A
+                expl: "Sisi miring KM = 13. Sisi depan sudut M adalah KL = 12. Sisi samping sudut M adalah LM = \\(\\sqrt{13^2 - 12^2} = 5\\). Maka \\(\\cos M = \\frac{\\text{samping}}{\\text{miring}} = \\frac{5}{13}\\)."
+            },
+            {
+                q: "Diketahui nilai \\(\\tan B = \\frac{7}{24}\\) (sudut lancip). Berapakah nilai dari \\(\\sin B\\)?",
+                options: [
+                    "\\(\\frac{7}{25}\\)",
+                    "\\(\\frac{24}{25}\\)",
+                    "\\(\\frac{25}{7}\\)",
+                    "\\(\\frac{24}{7}\\)",
+                    "\\(\\frac{7}{24}\\)"
+                ],
+                correct: 0, // A
+                expl: "Depan = 7, samping = 24. Sisi miring = \\(\\sqrt{7^2 + 24^2} = 25\\). Maka \\(\\sin B = \\frac{\\text{depan}}{\\text{miring}} = \\frac{7}{25}\\)."
+            },
+            {
+                q: "Nilai perbandingan trigonometri dari sudut istimewa \\(\\tan 30^\\circ\\) adalah...",
+                options: [
+                    "\\(\\frac{1}{2}\\)",
+                    "\\(\\frac{1}{2}\\sqrt{2}\\)",
+                    "\\(\\frac{1}{2}\\sqrt{3}\\)",
+                    "\\(\\frac{1}{3}\\sqrt{3}\\)",
+                    "\\(\\sqrt{3}\\)"
+                ],
+                correct: 3, // D
+                expl: "Secara eksak, \\(\\tan 30^\\circ = \\frac{\\sin 30^\\circ}{\\cos 30^\\circ} = \\frac{1/2}{\\frac{1}{2}\\sqrt{3}} = \\frac{1}{\\sqrt{3}} = \\frac{1}{3}\\sqrt{3}\\)."
+            },
+            {
+                q: "Seseorang melihat puncak menara dengan sudut elevasi \\(30^\\circ\\). Jika jarak orang tersebut ke kaki menara adalah 12 meter, berapa tinggi menara tersebut?",
+                options: [
+                    "\\(4\\sqrt{3}\\) meter",
+                    "\\(12\\sqrt{3}\\) meter",
+                    "\\(6\\) meter",
+                    "\\(6\\sqrt{3}\\) meter",
+                    "\\(4\\) meter"
+                ],
+                correct: 0, // A
+                expl: "Gunakan tangen: \\(\\tan 30^\\circ = \\frac{\\text{tinggi menara}}{\\text{jarak}}\\). Maka \\(\\frac{1}{3}\\sqrt{3} = \\frac{t}{12} \\Rightarrow t = 4\\sqrt{3}\\) meter."
+            },
+            {
+                q: "Jika \\(\\sec A = 2\\) untuk sudut lancip A, maka berapakah nilai \\(\\tan A\\)?",
+                options: [
+                    "\\(1\\)",
+                    "\\(\\sqrt{3}\\)",
+                    "\\(\\frac{1}{2}\\sqrt{3}\\)",
+                    "\\(2\\sqrt{3}\\)",
+                    "\\(\\frac{1}{\\sqrt{3}}\\)"
+                ],
+                correct: 1, // B
+                expl: "Karena \\(\\sec A = \\frac{1}{\\cos A} = 2\\), maka \\(\\cos A = \\frac{1}{2}\\). Sudut lancip yang memenuhi adalah \\(60^\\circ\\). Nilai \\(\\tan 60^\\circ = \\sqrt{3}\\)."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedAnswers = Array(quizData.length).fill(null);
+
+        // Fungsi Ganti Tab Navigasi Kiri
+        function switchTab(tabName) {
+            const tabs = ['tujuan', 'materi', 'evaluasi'];
+            tabs.forEach(tab => {
+                const element = document.getElementById(`tab-${tab}`);
+                const btn = document.getElementById(`btn-${tab}`);
+                if (tab === tabName) {
+                    element.classList.remove('hidden');
+                    btn.className = "flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-200 bg-indigo-600 text-white shadow-md shadow-indigo-600/10";
+                } else {
+                    element.classList.add('hidden');
+                    btn.className = "flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50";
+                }
+            });
+            // Re-render MathJax/KaTeX formulas dynamically after switching tabs
+            renderMath();
+        }
+
+        // Render Formula Matematika via KaTeX
+        function renderMath() {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ],
+                    throwOnError : false
+                });
+            }
+        }
+
+        // Widget Kalkulator Rasio Trigonometri
+        function calculateRatios() {
+            const de = parseFloat(document.getElementById('calc-de').value) || 0;
+            const sa = parseFloat(document.getElementById('calc-sa').value) || 0;
+            
+            if (de <= 0 || sa <= 0) {
+                return; // Hindari nilai nol atau negatif
+            }
+
+            // Hitung sisi miring (Pythagoras)
+            const mi = Math.sqrt((de * de) + (sa * sa));
+            document.getElementById('calc-mi-display').innerText = mi.toFixed(2);
+
+            // Hitung rasio
+            const sinVal = de / mi;
+            const cosVal = sa / mi;
+            const tanVal = de / sa;
+
+            // Update DOM
+            document.getElementById('res-sin').innerText = sinVal.toFixed(2);
+            document.getElementById('res-cos').innerText = cosVal.toFixed(2);
+            document.getElementById('res-tan').innerText = tanVal.toFixed(2);
+        }
+
+        // INISIALISASI & KONTROL KUIS EVALUASI
+        function loadQuestion(index) {
+            const question = quizData[index];
+            document.getElementById("question-text").innerHTML = `${index + 1}. ${question.q}`;
+            
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            // Opsi Jawaban (A, B, C, D, E)
+            const optionLabels = ['A', 'B', 'C', 'D', 'E'];
+            
+            question.options.forEach((opt, idx) => {
+                const isSelected = selectedAnswers[index] === idx;
+                const optionBtn = document.createElement("button");
+                optionBtn.className = `w-full text-left p-3 rounded-xl border text-xs flex items-center gap-3 transition-all duration-200 ${
+                    isSelected 
+                    ? 'bg-indigo-600/20 border-indigo-500 text-white font-semibold shadow-inner' 
+                    : 'bg-slate-900/40 border-slate-800 text-slate-300 hover:bg-slate-800/60 hover:border-slate-700'
+                }`;
+                optionBtn.onclick = () => selectOption(index, idx);
+                
+                optionBtn.innerHTML = `
+                    <span class="w-6 h-6 rounded-lg ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'} flex items-center justify-center font-bold text-[10px] shrink-0">
+                        ${optionLabels[idx]}
+                    </span>
+                    <span class="option-text">${opt}</span>
+                `;
+                optionsContainer.appendChild(optionBtn);
+            });
+
+            // Update Status Progress
+            const progressPercent = ((index + 1) / quizData.length) * 100;
+            document.getElementById("quiz-progress-bar").style.width = `${progressPercent}%`;
+            document.getElementById("quiz-progress-text").innerText = `Soal ${index + 1} dari ${quizData.length}`;
+
+            // Control Button State
+            document.getElementById("btn-prev").disabled = index === 0;
+            
+            // Ubah text button di soal terakhir
+            const nextBtn = document.getElementById("btn-next");
+            if (index === quizData.length - 1) {
+                nextBtn.innerHTML = `Selesaikan <i class="fa-solid fa-check ml-1.5"></i>`;
+                nextBtn.className = "px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold transition-colors";
+            } else {
+                nextBtn.innerHTML = `Berikutnya`;
+                nextBtn.className = "px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition-colors";
+            }
+
+            renderMath();
+        }
+
+        function selectOption(qIdx, optIdx) {
+            selectedAnswers[qIdx] = optIdx;
+            loadQuestion(qIdx);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            } else {
+                // Selesaikan Kuis jika berada di pertanyaan terakhir
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            // Hitung hasil jawaban benar
+            let score = 0;
+            let correctCount = 0;
+            
+            quizData.forEach((item, idx) => {
+                if (selectedAnswers[idx] === item.correct) {
+                    correctCount++;
+                }
+            });
+            
+            score = (correctCount / quizData.length) * 100;
+
+            // Sembunyikan Card Kuis, Tampilkan Result
+            document.getElementById("quiz-card").classList.add("hidden");
+            const resultPanel = document.getElementById("quiz-result");
+            resultPanel.classList.remove("hidden");
+
+            document.getElementById("score-text").innerText = score;
+            document.getElementById("correct-wrong-text").innerText = `${correctCount} Benar / ${quizData.length - correctCount} Salah`;
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            selectedAnswers = Array(quizData.length).fill(null);
+            document.getElementById("quiz-result").classList.add("hidden");
+            document.getElementById("quiz-card").classList.remove("hidden");
+            loadQuestion(currentQuestionIndex);
+        }
+
+        // Jalankan saat halaman dimuat
+        window.onload = function() {
+            loadQuestion(currentQuestionIndex);
+            calculateRatios();
+            setTimeout(renderMath, 200);
+        };
+    </script>
+</body>
+</html>
